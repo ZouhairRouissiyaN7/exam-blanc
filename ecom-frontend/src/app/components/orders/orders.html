@@ -1,0 +1,51 @@
+<div class="p-3">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-receipt me-2"></i>Commandes</span>
+      <button class="btn btn-light btn-sm" (click)="newOrder()">
+        <i class="bi bi-plus-lg me-1"></i>Nouvelle commande
+      </button>
+    </div>
+    <div class="card-body">
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+      @if (loading()) {
+        <div class="text-center"><span class="spinner-border"></span></div>
+      } @else {
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Date</th>
+              <th>Livraison</th>
+              <th>Adresse</th>
+              <th>Statut</th>
+              <th class="text-end">Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (order of orders(); track order.id) {
+              <tr>
+                <td>{{ order.orderDate | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ order.deliveryDate | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ order.deliveryAddress }}</td>
+                <td><span class="badge" [class]="badgeClass(order.status)">{{ order.status }}</span></td>
+                <td class="text-end">{{ order.total | number: '1.2-2' }} MAD</td>
+                <td class="text-end">
+                  <button class="btn btn-outline-dark btn-sm" (click)="openOrder(order)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="text-center text-muted">Aucune commande.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </div>
+</div>

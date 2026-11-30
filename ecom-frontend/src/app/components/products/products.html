@@ -1,0 +1,75 @@
+<div class="p-3">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-box-seam me-2"></i>Produits</span>
+      @if (isAdmin) {
+        <button class="btn btn-light btn-sm" (click)="newProduct()">
+          <i class="bi bi-plus-lg me-1"></i>Nouveau produit
+        </button>
+      }
+    </div>
+    <div class="card-body">
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+      <div class="mb-3">
+        <select class="form-select w-auto" (change)="onCategoryChange($event)">
+          <option value="">Toutes les catégories</option>
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+      @if (loading()) {
+        <div class="text-center"><span class="spinner-border"></span></div>
+      } @else {
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Nom</th>
+              <th>Catégorie</th>
+              <th class="text-end">Prix</th>
+              <th class="text-end">Stock</th>
+              <th>État</th>
+              @if (isAdmin) {
+                <th></th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products(); track product.id) {
+              <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category.name }}</td>
+                <td class="text-end">{{ product.price | number: '1.2-2' }} MAD</td>
+                <td class="text-end">{{ product.quantity }}</td>
+                <td>
+                  @if (isAdmin) {
+                    <select class="form-select form-select-sm w-auto" (change)="changeState(product, $event)">
+                      @for (state of states; track state) {
+                        <option [value]="state" [selected]="state === product.state">{{ state }}</option>
+                      }
+                    </select>
+                  } @else {
+                    <span class="badge" [class]="badgeClass(product.state)">{{ product.state }}</span>
+                  }
+                </td>
+                @if (isAdmin) {
+                  <td class="text-end">
+                    <button class="btn btn-outline-dark btn-sm" (click)="editProduct(product)">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="text-center text-muted">Aucun produit.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </div>
+</div>

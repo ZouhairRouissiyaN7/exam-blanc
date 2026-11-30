@@ -1,0 +1,43 @@
+<div class="p-3">
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-dark text-white">
+      <i class="bi bi-graph-up me-2"></i>Commandes par fenêtre de 5 secondes (temps réel)
+    </div>
+    <div class="card-body">
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+      <canvas #chartCanvas height="110"></canvas>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">Fenêtres récentes</div>
+    <div class="card-body">
+      <table class="table table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Début</th>
+            <th>Fin</th>
+            <th class="text-end">Nombre de commandes</th>
+            <th class="text-end">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (window of windows(); track window.windowStart) {
+            <tr>
+              <td>{{ window.windowStart | date: 'HH:mm:ss' }}</td>
+              <td>{{ window.windowEnd | date: 'HH:mm:ss' }}</td>
+              <td class="text-end">{{ window.count }}</td>
+              <td class="text-end">{{ window.total | number: '1.2-2' }} MAD</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="text-center text-muted">Aucune commande sur la dernière minute.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

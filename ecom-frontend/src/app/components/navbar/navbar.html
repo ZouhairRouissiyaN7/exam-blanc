@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+  <a class="navbar-brand" routerLink="/"><i class="bi bi-bag-check me-2"></i>Ecom Orders</a>
+  <ul class="navbar-nav me-auto">
+    @if (authenticated) {
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/orders" routerLinkActive="active">Commandes</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/customers" routerLinkActive="active">Clients</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/categories" routerLinkActive="active">Catégories</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/products" routerLinkActive="active">Produits</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/analytics" routerLinkActive="active">Analytics</a>
+      </li>
+    }
+  </ul>
+  <div class="d-flex align-items-center">
+    @if (authenticated) {
+      <span class="text-light me-3">
+        <i class="bi bi-person-circle me-1"></i>{{ username }}
+        @if (isAdmin) {
+          <span class="badge bg-warning text-dark ms-1">ADMIN</span>
+        }
+      </span>
+      <button class="btn btn-outline-light btn-sm" (click)="logout()">Déconnexion</button>
+    } @else {
+      <button class="btn btn-success btn-sm" (click)="login()">Connexion</button>
+    }
+  </div>
+</nav>

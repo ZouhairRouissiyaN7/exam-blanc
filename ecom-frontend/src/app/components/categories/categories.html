@@ -1,0 +1,45 @@
+<div class="p-3">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white"><i class="bi bi-tags me-2"></i>Catégories</div>
+    <div class="card-body">
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+      @if (isAdmin) {
+        <form class="row g-2 mb-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="col-md-4">
+            <input class="form-control" placeholder="Nom" formControlName="name" />
+          </div>
+          <div class="col-md-6">
+            <input class="form-control" placeholder="Description" formControlName="description" />
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-dark w-100" type="submit" [disabled]="form.invalid || loading()">
+              <i class="bi bi-plus-lg me-1"></i>Ajouter
+            </button>
+          </div>
+        </form>
+      }
+      <table class="table table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Nom</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (category of categories(); track category.id) {
+            <tr>
+              <td>{{ category.name }}</td>
+              <td>{{ category.description }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="2" class="text-center text-muted">Aucune catégorie.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

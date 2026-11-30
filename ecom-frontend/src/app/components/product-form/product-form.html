@@ -1,0 +1,48 @@
+<div class="p-3">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+      {{ productId ? 'Modifier le produit' : 'Nouveau produit' }}
+    </div>
+    <div class="card-body">
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">Nom</label>
+          <input class="form-control" formControlName="name" [class.is-invalid]="isInvalid('name')" />
+          <div class="invalid-feedback">Le nom est obligatoire.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Catégorie</label>
+          <select class="form-select" formControlName="categoryId" [class.is-invalid]="isInvalid('categoryId')">
+            <option value="">Choisir une catégorie</option>
+            @for (category of categories(); track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+          <div class="invalid-feedback">La catégorie est obligatoire.</div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Prix (MAD)</label>
+            <input type="number" step="0.01" class="form-control" formControlName="price" [class.is-invalid]="isInvalid('price')" />
+            <div class="invalid-feedback">Le prix doit être strictement positif.</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Quantité en stock</label>
+            <input type="number" class="form-control" formControlName="quantity" [class.is-invalid]="isInvalid('quantity')" />
+            <div class="invalid-feedback">La quantité ne peut pas être négative.</div>
+          </div>
+        </div>
+        <button class="btn btn-dark me-2" type="submit" [disabled]="form.invalid || loading()">
+          @if (loading()) {
+            <span class="spinner-border spinner-border-sm me-2"></span>
+          }
+          Enregistrer
+        </button>
+        <button class="btn btn-outline-secondary" type="button" (click)="cancel()">Annuler</button>
+      </form>
+    </div>
+  </div>
+</div>
